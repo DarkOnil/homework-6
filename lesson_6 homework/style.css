@@ -1,0 +1,89 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+ 
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    font-family: sans-serif;
+}
+ 
+.gallery {
+    display: flex;
+    gap: 12px;
+}
+ 
+.card {
+    width: 80px;
+    height: 460px;
+    border-radius: 20px;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: all .45s ease;
+    position: relative;
+    overflow: hidden;
+}
+ 
+.card.active {
+    width: 460px;
+}
+ 
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.65) 100%);
+}
+ 
+.info {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    right: 14px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: .3s;
+}
+ 
+.card.active .info {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: .2s;
+}
+ 
+.icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+ 
+.icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: #d94f4f;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+ 
+.info span {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    white-space: nowrap;
+}
